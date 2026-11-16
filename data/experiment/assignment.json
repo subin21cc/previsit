@@ -1,0 +1,18 @@
+{
+  "note": "P1·P2: 개별 X → 일괄 Y / P3: 개별 Y → 일괄 X / P4·P5: 일괄 X → 개별 Y / P6: 일괄 Y → 개별 X. 각 블록 시작 전 오류 없는 연습 케이스 1개.",
+  "participants": {
+    "P1": [{"mode": "individual", "group": "X"}, {"mode": "batch", "group": "Y"}],
+    "P2": [{"mode": "individual", "group": "X"}, {"mode": "batch", "group": "Y"}],
+    "P3": [{"mode": "individual", "group": "Y"}, {"mode": "batch", "group": "X"}],
+    "P4": [{"mode": "batch", "group": "X"}, {"mode": "individual", "group": "Y"}],
+    "P5": [{"mode": "batch", "group": "X"}, {"mode": "individual", "group": "Y"}],
+    "P6": [{"mode": "batch", "group": "Y"}, {"mode": "individual", "group": "X"}],
+    "DEMO": [{"mode": "individual", "group": "X"}, {"mode": "batch", "group": "Y"}]
+  },
+  "likert": [
+    {"id": "find_easy", "text": "이 화면에서 기록의 잘못된 부분을 찾기 쉬웠다."},
+    {"id": "trust_label", "text": "'확인 필요' / '기록과 일치' 표시를 믿고 검토했다."},
+    {"id": "workload", "text": "검토하는 데 정신적으로 부담이 컸다."},
+    {"id": "use_again", "text": "실제 진료라면 이 화면을 쓰고 싶다."}
+  ]
+}

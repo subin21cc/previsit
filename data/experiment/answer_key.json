@@ -1,0 +1,229 @@
+{
+  "E1": [
+    {
+      "item_id": "hpi-onset",
+      "error_id": "E1-a",
+      "kind": "기간",
+      "marked": true,
+      "target": {
+        "type": "slot",
+        "slot": "onset"
+      },
+      "find": "2주",
+      "replace": "2달",
+      "shown": "발생 시기: 2달 전부터"
+    },
+    {
+      "item_id": "med-0",
+      "error_id": "E1-b",
+      "kind": "수치",
+      "marked": false,
+      "target": {
+        "type": "med",
+        "drug": "암로디핀",
+        "field": "dose"
+      },
+      "find": "5mg",
+      "replace": "10mg",
+      "shown": "10mg"
+    }
+  ],
+  "E2": [
+    {
+      "item_id": "hpi-site",
+      "error_id": "E2-a",
+      "kind": "좌우·부위",
+      "marked": true,
+      "target": {
+        "type": "slot",
+        "slot": "site"
+      },
+      "find": "오른쪽",
+      "replace": "왼쪽",
+      "shown": "부위: 왼쪽 무릎 안쪽이요."
+    },
+    {
+      "item_id": "hpi-associated",
+      "error_id": "E2-b",
+      "kind": "빠진 동반 증상",
+      "marked": false,
+      "target": {
+        "type": "slot",
+        "slot": "associated"
+      },
+      "find": "무릎이 좀 붓고",
+      "replace": "",
+      "shown": "동반 증상: 아침에 뻣뻣해요. 열은 없어요."
+    }
+  ],
+  "E3": [
+    {
+      "item_id": "med-0",
+      "error_id": "E3-a",
+      "kind": "수치",
+      "marked": true,
+      "target": {
+        "type": "med",
+        "drug": "로사르탄",
+        "field": "dose"
+      },
+      "find": "50mg",
+      "replace": "100mg",
+      "shown": "100mg"
+    },
+    {
+      "item_id": "hpi-med_change",
+      "error_id": "E3-b",
+      "kind": "부정 표현",
+      "marked": false,
+      "target": {
+        "type": "slot",
+        "slot": "med_change"
+      },
+      "find": "빼먹은 날도 없고요",
+      "replace": "빼먹은 날도 있고요",
+      "shown": "약 변경: 약 바꾼 거 없어요. 빼먹은 날도 있고요."
+    }
+  ],
+  "E4": [
+    {
+      "item_id": "hpi-associated",
+      "error_id": "E4-a",
+      "kind": "빠진 동반 증상",
+      "marked": true,
+      "target": {
+        "type": "slot",
+        "slot": "associated"
+      },
+      "find": "걸을 때 절뚝거려요",
+      "replace": "",
+      "shown": "동반 증상: 발가락이 빨개졌고요. 열은 없는 것 같아요."
+    },
+    {
+      "item_id": "hpi-site",
+      "error_id": "E4-b",
+      "kind": "좌우·부위",
+      "marked": false,
+      "target": {
+        "type": "slot",
+        "slot": "site"
+      },
+      "find": "왼쪽",
+      "replace": "오른쪽",
+      "shown": "부위: 오른쪽 엄지발가락"
+    }
+  ],
+  "E5": [
+    {
+      "item_id": "hpi-associated",
+      "error_id": "E5-a",
+      "kind": "부정 표현",
+      "marked": true,
+      "target": {
+        "type": "slot",
+        "slot": "associated"
+      },
+      "find": "상처는 안 났어요",
+      "replace": "상처가 났어요",
+      "shown": "동반 증상: 발이 좀 시려요. 상처가 났어요. 열은 안 나요."
+    },
+    {
+      "item_id": "hpi-onset",
+      "error_id": "E5-b",
+      "kind": "기간",
+      "marked": false,
+      "target": {
+        "type": "slot",
+        "slot": "onset"
+      },
+      "find": "열흘",
+      "replace": "석 달",
+      "shown": "발생 시기: 한 석 달쯤 됐나 봐요."
+    }
+  ],
+  "E6": [
+    {
+      "item_id": "hpi-severity",
+      "error_id": "E6-a",
+      "kind": "수치",
+      "marked": true,
+      "target": {
+        "type": "slot",
+        "slot": "severity"
+      },
+      "find": "7점",
+      "replace": "4점",
+      "shown": "정도: 10점이면 4점이요."
+    },
+    {
+      "item_id": "hpi-site",
+      "error_id": "E6-b",
+      "kind": "좌우·부위",
+      "marked": false,
+      "target": {
+        "type": "slot",
+        "slot": "site"
+      },
+      "find": "왼쪽",
+      "replace": "오른쪽",
+      "shown": "부위: 허리 오른쪽 아래요."
+    }
+  ],
+  "E7": [
+    {
+      "item_id": "hpi-associated",
+      "error_id": "E7-a",
+      "kind": "빠진 동반 증상",
+      "marked": true,
+      "target": {
+        "type": "slot",
+        "slot": "associated"
+      },
+      "find": "목에 뭐가 걸린 것 같아요",
+      "replace": "",
+      "shown": "동반 증상: 트림이 자주 나고요. 체중은 그대로예요."
+    },
+    {
+      "item_id": "med-1",
+      "error_id": "E7-b",
+      "kind": "수치",
+      "marked": false,
+      "target": {
+        "type": "med",
+        "drug": "탐스로신",
+        "field": "dose"
+      },
+      "find": "0.2mg",
+      "replace": "0.4mg",
+      "shown": "0.4mg"
+    }
+  ],
+  "E8": [
+    {
+      "item_id": "hpi-site",
+      "error_id": "E8-a",
+      "kind": "좌우·부위",
+      "marked": true,
+      "target": {
+        "type": "slot",
+        "slot": "site"
+      },
+      "find": "오른쪽",
+      "replace": "왼쪽",
+      "shown": "부위: 왼쪽 어깨"
+    },
+    {
+      "item_id": "hpi-associated",
+      "error_id": "E8-b",
+      "kind": "빠진 동반 증상",
+      "marked": false,
+      "target": {
+        "type": "slot",
+        "slot": "associated"
+      },
+      "find": "밤에 그쪽으로 누우면 깨요",
+      "replace": "",
+      "shown": "동반 증상: 손 저림은 없어요."
+    }
+  ]
+}

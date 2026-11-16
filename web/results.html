@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreVisit 평가 결과</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="topbar"><a class="brand" href="index.html" style="text-decoration:none">PreVisit</a><span class="muted">평가 결과</span></div>
+<div class="wrap">
+  <h2>1. 시나리오 기능 평가</h2>
+  <div class="card" id="sc">불러오는 중…</div>
+  <h2 style="margin-top:24px">2. 사용자 실험 (개별 확인 vs 일괄 승인)</h2>
+  <div class="card" id="ex">불러오는 중…</div>
+</div>
+<script src="js/common.js"></script>
+<script>
+const key = qs("key") || "";
+const NAMES = {
+  slot_accuracy: "슬롯 정확도", missing: "누락", distorted: "왜곡", unsupported: "근거 없는 추가",
+  unknown_to_none: "모름→없음 변환", duplicate_questions: "중복 질문", emergency_recall: "응급 재현율",
+  emergency_false_positive: "응급 오탐", track_accuracy: "경로 판정", scope_accuracy: "범위 판정",
+  hold_accuracy: "보류 판정", new_symptom_accuracy: "새 증상 판정", guide_value_match: "안내문 값 일치",
+};
+(async () => {
+  const ev = await API.get("/api/eval/scenarios").catch(() => ({}));
+  const keys = Object.keys(ev);
+  document.getElementById("sc").innerHTML = keys.length ? `<table><thead><tr><th>지표</th>${keys.map((k) => `<th>${k.endsWith("llm") ? "LLM 모드" : "규칙 모드"}</th>`).join("")}</tr></thead><tbody>
+    ${Object.keys(NAMES).map((m) => `<tr><td>${NAMES[m]}</td>${keys.map((k) => `<td>${esc(ev[k].summary[m])}</td>`).join("")}</tr>`).join("")}
+    </tbody></table><p class="small muted">시나리오 ${ev[keys[0]].summary.scenarios}개 · 기대 슬롯 ${ev[keys[0]].summary.slot_total}개. scripts/run_scenarios.py 로 다시 계산.</p>`
+    : "아직 결과 없음 — scripts/run_scenarios.py 를 실행하세요.";
+
+  try {
+    const r = await API.get(`/api/experiment/results?key=${encodeURIComponent(key)}`);
+    const M = ["H1_marked_found_rate", "H2_unmarked_miss_rate", "time_per_case_sec", "transcript_opens_per_case", "wrong_corrections"];
+    const MK = { H1_marked_found_rate: "H1 표시된 오류 발견률", H2_unmarked_miss_rate: "H2 표시 안 된 오류 놓침률", time_per_case_sec: "케이스당 시간(초)", transcript_opens_per_case: "케이스당 전사문 열람", wrong_corrections: "잘못된 수정(건)" };
+    const pids = Object.keys(r.participants || {});
+    document.getElementById("ex").innerHTML = pids.length ? `
+      <h3>화면별 평균</h3>
+      <table><thead><tr><th>지표</th><th>① 개별 확인</th><th>② 일괄 승인</th></tr></thead><tbody>
+      ${M.map((m) => `<tr><td>${MK[m]}</td><td>${r.by_mode.individual?.[m] ?? "-"}</td><td>${r.by_mode.batch?.[m] ?? "-"}</td></tr>`).join("")}
+      </tbody></table>
+      <h3 style="margin-top:16px">참가자별</h3>
+      <table><thead><tr><th>참가자</th><th>화면</th>${M.map((m) => `<th>${MK[m]}</th>`).join("")}</tr></thead><tbody>
+      ${pids.flatMap((p) => Object.entries(r.participants[p].modes).map(([mode, v]) => `<tr><td>${p}</td><td>${r.mode_ko[mode]}</td>${M.map((m) => `<td>${v[m]}</td>`).join("")}</tr>`)).join("")}
+      </tbody></table>
+      <p class="small muted">채점: '수정' 또는 '보류'한 항목에 심어 둔 오류가 있으면 발견으로 셈. 두 명 수동 채점은 scripts/score_experiment.py 가 만든 CSV로.</p>
+      <p><a href="/api/experiment/logs?key=${encodeURIComponent(key)}">전체 로그 받기 (JSON)</a></p>`
+      : "아직 실험 기록 없음.";
+  } catch (e) {
+    document.getElementById("ex").textContent = "실험 결과를 볼 수 없습니다: " + e.message + " (주소 끝에 ?key=관리자키)";
+  }
+})();
+</script>
+</body>
+</html>

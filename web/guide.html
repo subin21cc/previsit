@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진료 안내</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="phone" id="g">불러오는 중…</div>
+<script src="js/common.js"></script>
+<script>
+(async () => {
+  const el = document.getElementById("g");
+  try {
+    const g = await API.get(`/api/sessions/${qs("s")}/guide`);
+    el.innerHTML = `
+      <div class="muted small">○○의원 · 오늘 진료 안내</div>
+      <h2>${esc(g.patient)}, 오늘 진료 내용이에요</h2>
+      <h3 style="margin-top:16px">드실 약</h3>
+      ${g.meds.length ? g.meds.map((m) => `<div class="med"><b>${esc(m.drug)}</b> ${esc(m.dose)}<br>${esc(m.freq)}${m.days ? ` · ${m.days}일치` : ""}</div>`).join("") : `<div class="muted">새로 받은 약이 없어요.</div>`}
+      <h3 style="margin-top:16px">선생님 설명</h3>
+      <p style="font-size:18px">${esc(g.explanation_plain || "—")}</p>
+      ${g.next_visit ? `<h3>다음에 오실 날</h3><p style="font-size:18px">${esc(g.next_visit)}</p>` : ""}
+      <p class="small muted" style="margin-top:20px">약 이름·양·먹는 횟수는 선생님이 승인한 처방을 그대로 옮겼어요. 궁금한 점은 의원에 전화로 물어보세요.</p>
+      <details class="small muted"><summary>선생님이 쓴 원래 설명</summary>${esc(g.explanation_original)}</details>`;
+  } catch (e) {
+    el.textContent = "아직 안내문이 없어요: " + e.message;
+  }
+})();
+</script>
+</body>
+</html>

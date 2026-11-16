@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreVisit 데모</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="topbar"><span class="brand">PreVisit</span><span class="muted">대기 시간 음성 사전 문진 · 데모와 실험</span><span class="spacer"></span><span id="st" class="row"></span></div>
+<div class="wrap">
+  <div class="tiles">
+    <a class="card tile" href="kiosk.html"><div class="ic">🎙️</div><h3>환자 키오스크</h3><div class="muted small">대기실에서 말이나 버튼으로 문진</div></a>
+    <a class="card tile" href="doctor.html"><div class="ic">🩺</div><h3>의사 검토 화면</h3><div class="muted small">AI 초안 확인 · 수정 · 보류 · 승인</div></a>
+    <a class="card tile" href="staff.html"><div class="ic">🔔</div><h3>직원 호출 화면</h3><div class="muted small">응급 신호 · 직원 호출 응답</div></a>
+    <a class="card tile" href="experiment.html"><div class="ic">🧪</div><h3>사용자 실험</h3><div class="muted small">개별 확인 vs 일괄 승인 (참가자용)</div></a>
+    <a class="card tile" href="results.html"><div class="ic">📊</div><h3>평가 결과</h3><div class="muted small">시나리오 평가 · 실험 결과</div></a>
+  </div>
+
+  <h2 style="margin-top:28px">데모 진행 순서</h2>
+  <div class="card">
+    <ol>
+      <li><b>환자 키오스크</b>를 새 탭에서 열고 환자를 고른 뒤 말하거나 버튼을 누른다 (또는 아래에서 시나리오 자동 재생).</li>
+      <li><b>의사 검토 화면</b>에서 대기열의 환자를 열어 '확인 필요' 항목을 열어 보고 승인 또는 보류한다.</li>
+      <li>승인하면 환자에게 가는 <b>쉬운 말 안내문</b>이 만들어진다.</li>
+      <li>응급 신호("가슴이 답답하고 식은땀이 나요")를 말하면 문진이 멈추고 <b>직원 호출 화면</b>에 알림이 뜬다.</li>
+    </ol>
+  </div>
+
+  <h2 style="margin-top:28px">가상 환자 · 시나리오</h2>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <button class="primary" id="fill">대표 시나리오 4개로 의사 대기열 채우기</button>
+      <button id="reset" class="danger">데모 기록 지우기</button>
+      <span id="msg" class="muted small"></span>
+    </div>
+    <table><thead><tr><th>ID</th><th>범위</th><th>환자</th><th>상황</th><th>첫 마디</th><th></th></tr></thead><tbody id="sc"></tbody></table>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script>
+statusBar(document.getElementById("st"));
+(async () => {
+  const [scs, ps] = await Promise.all([API.get("/api/scenarios"), API.get("/api/patients")]);
+  const pmap = Object.fromEntries(ps.map((p) => [p.id, p]));
+  document.getElementById("sc").innerHTML = scs.map((s) => {
+    const p = pmap[s.patient_id];
+    return `<tr><td>${s.id}</td><td><span class="chip">${s.range}</span></td><td>${esc(p.name)} (${p.age}) ${esc(p.visit_type)}</td>
+      <td>${esc(s.title)}</td><td class="small">${esc(s.opening)}</td>
+      <td class="row"><a href="kiosk.html?patient=${p.id}">키오스크</a><a href="kiosk.html?patient=${p.id}&scenario=${s.id}&auto=1">자동 재생</a></td></tr>`;
+  }).join("");
+})();
+document.getElementById("fill").onclick = async () => {
+  const r = await API.post("/api/simulate", { scenario_ids: ["A01", "A02", "B01", "C01"] });
+  document.getElementById("msg").textContent = `${r.length}건 추가됨 → 의사 검토 화면에서 확인`;
+};
+document.getElementById("reset").onclick = async () => {
+  if (!confirm("데모 문진·직원 호출 기록을 지웁니다(실험 로그는 유지).")) return;
+  await API.post("/api/reset?key=" + encodeURIComponent(qs("key") || ""));
+  document.getElementById("msg").textContent = "지웠습니다";
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreVisit 의사 화면</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="topbar"><a class="brand" href="index.html" style="text-decoration:none">PreVisit</a><span class="muted">의사 검토 화면</span><span class="spacer"></span><span id="st" class="row"></span></div>
+<div class="wrap">
+  <div class="layout">
+    <div class="sidebar card">
+      <h3>대기열</h3>
+      <div id="queue" class="small"></div>
+    </div>
+    <div style="flex:1;min-width:0" id="main"><div class="card muted">왼쪽 대기열에서 환자를 고르세요. 비어 있으면 처음 화면에서 시나리오로 채우거나 키오스크에서 문진하세요.</div></div>
+  </div>
+</div>
+<script src="js/common.js"></script>
+<script src="js/review.js"></script>
+<script src="js/doctor.js"></script>
+</body>
+</html>

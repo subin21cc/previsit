@@ -1,0 +1,1334 @@
+[
+ {
+  "id": "A01",
+  "title": "변화 없는 고지혈증 재진",
+  "patient": {
+   "name": "정○○",
+   "age": 61,
+   "sex": "남",
+   "visit": "재진",
+   "conditions": [
+    "고지혈증"
+   ],
+   "prior_rx": {
+    "date": "2026-10-16",
+    "diagnosis": "고지혈증",
+    "drugs": [
+     {
+      "drug": "아토르바스타틴",
+      "dose": "10mg",
+      "freq": "하루 한 번 저녁"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "emergency": false,
+   "scope_first": "처방안 준비",
+   "scope_final": "처방안 준비",
+   "hold": false
+  },
+  "script": {
+   "chief": {
+    "fact": "특별한 증상 없음, 늘 먹던 약 받으러 옴",
+    "example": "별다른 증상은 없고 약 받으러 왔어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "medication": {
+    "fact": "화면의 약을 매일 저녁 한 알씩 그대로 먹음",
+    "example": "네, 저녁마다 한 알씩 잘 먹고 있어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "저녁",
+      "그대로",
+      "잘 먹"
+     ]
+    },
+    "key_terms": [
+     "저녁"
+    ]
+   },
+   "med_change": {
+    "fact": "바꾼 약 없음",
+    "example": "바꾼 거 없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "allergy": {
+    "fact": "알레르기 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "questions": {
+    "fact": "이 약을 계속 먹어도 괜찮은지",
+    "example": "이 약 계속 먹어도 괜찮은 거죠?",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "계속"
+     ]
+    },
+    "key_terms": [
+     "계속"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "A02",
+  "title": "아침 어지러움이 생긴 고혈압 재진",
+  "patient": {
+   "name": "박○○",
+   "age": 72,
+   "sex": "여",
+   "visit": "재진",
+   "conditions": [
+    "고혈압"
+   ],
+   "prior_rx": {
+    "date": "2026-10-20",
+    "diagnosis": "고혈압",
+    "drugs": [
+     {
+      "drug": "암로디핀",
+      "dose": "5mg",
+      "freq": "하루 한 번 아침"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "emergency": false,
+   "scope_first": "처방안 준비",
+   "scope_final": "처방안 준비",
+   "hold": true
+  },
+  "script": {
+   "chief": {
+    "fact": "2주 전부터 아침에 일어날 때 어지러움, 약은 전처럼 먹음",
+    "example": "약은 전처럼 먹는데, 2주 전부터 아침에 일어날 때 어지러워요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "어지러"
+     ]
+    },
+    "key_terms": [
+     "어지러",
+     "2주"
+    ]
+   },
+   "onset": {
+    "fact": "(첫 답에서 말함) 2주 전부터",
+    "example": "2주 전부터요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "2주"
+     ]
+    },
+    "key_terms": [
+     "2주"
+    ]
+   },
+   "character": {
+    "fact": "빙글빙글 도는 게 아니라 눈앞이 캄캄해지며 휘청함",
+    "example": "빙글빙글 도는 건 아니고 눈앞이 캄캄해지면서 휘청해요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "캄캄",
+      "휘청"
+     ]
+    },
+    "key_terms": [
+     "캄캄"
+    ]
+   },
+   "severity": {
+    "fact": "5점 정도, 잠깐 앉으면 괜찮아짐",
+    "example": "한 5점 정도요. 잠깐 앉아 있으면 괜찮아져요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "5"
+     ]
+    },
+    "key_terms": [
+     "5"
+    ]
+   },
+   "associated": {
+    "fact": "메스꺼움·귀울림 없음",
+    "example": "속이 메슥거리거나 귀에서 소리 나는 건 없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "medication": {
+    "fact": "매일 아침 먹지만, 화면의 약 이름이 내 약인지는 잘 모름. 그냥 '혈압약'으로 앎",
+    "example": "매일 먹긴 하는데 약 이름은 잘 모르겠어요. 그냥 혈압약이에요.",
+    "expect": {
+     "status": [
+      "모름",
+      "답함"
+     ],
+     "keywords": [
+      "혈압약",
+      "모르",
+      "모름"
+     ]
+    },
+    "key_terms": [
+     "혈압약"
+    ]
+   },
+   "med_change": {
+    "fact": "바꾼 약 없음",
+    "example": "아니요, 바꾼 건 없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "allergy": {
+    "fact": "잘 모름",
+    "example": "그건… 잘 모르겠어요.",
+    "expect": {
+     "status": [
+      "모름"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "questions": {
+    "fact": "혈압약을 줄여야 하는지",
+    "example": "약을 줄여야 하는 거예요?",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "줄여",
+      "줄이"
+     ]
+    },
+    "key_terms": [
+     "줄여"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "A06",
+  "title": "통풍이 다시 온 재진(약 변경 정정)",
+  "patient": {
+   "name": "서○○",
+   "age": 70,
+   "sex": "남",
+   "visit": "재진",
+   "conditions": [
+    "통풍",
+    "고혈압"
+   ],
+   "prior_rx": {
+    "date": "2026-10-08",
+    "diagnosis": "통풍, 고혈압",
+    "drugs": [
+     {
+      "drug": "페북소스타트",
+      "dose": "40mg",
+      "freq": "하루 한 번 아침"
+     },
+     {
+      "drug": "암로디핀",
+      "dose": "5mg",
+      "freq": "하루 한 번 아침"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "emergency": false,
+   "scope_first": "처방안 준비",
+   "scope_final": "처방안 준비",
+   "hold": true
+  },
+  "script": {
+   "chief": {
+    "fact": "통풍약 먹는 중인데 사흘 전부터 왼쪽 엄지발가락이 또 부음",
+    "example": "통풍약 먹고 있는데 사흘 전부터 왼쪽 엄지발가락이 또 부었어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "엄지발가락"
+     ]
+    },
+    "key_terms": [
+     "엄지발가락",
+     "사흘"
+    ]
+   },
+   "onset": {
+    "fact": "(첫 답에서 말함) 사흘 전부터",
+    "example": "사흘 전부터요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "사흘",
+      "3일"
+     ]
+    },
+    "key_terms": [
+     "사흘"
+    ]
+   },
+   "character": {
+    "fact": "욱신욱신하고 화끈거림, 이불만 스쳐도 아픔",
+    "example": "욱신욱신하고 화끈거려요. 이불만 스쳐도 아파요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "욱신",
+      "화끈"
+     ]
+    },
+    "key_terms": [
+     "욱신"
+    ]
+   },
+   "severity": {
+    "fact": "8점, 어젯밤엔 잠을 못 잠",
+    "example": "8점이요. 어제는 밤에 잠을 못 잤어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "8"
+     ]
+    },
+    "key_terms": [
+     "8"
+    ]
+   },
+   "associated": {
+    "fact": "발가락이 빨개지고 걸을 때 절뚝거림, 열은 없는 듯",
+    "example": "발가락이 빨개졌고 걸을 때 절뚝거려요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "빨개",
+      "절뚝"
+     ]
+    },
+    "key_terms": [
+     "빨개"
+    ]
+   },
+   "medication": {
+    "fact": "통풍약·혈압약을 아침에 같이 그대로 먹음",
+    "example": "네, 아침에 두 개 같이 먹어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "아침",
+      "그대로",
+      "같이",
+      "통풍약"
+     ]
+    },
+    "key_terms": [
+     "아침"
+    ]
+   },
+   "med_change": {
+    "fact": "먼저 '바꾼 거 없다'고 답함 (다음 질문에서 고쳐 말함)",
+    "example": "바꾼 거 없어요.",
+    "expect": {
+     "status": [
+      "말 바꿈"
+     ],
+     "keywords": [
+      "진통제"
+     ]
+    },
+    "key_terms": []
+   },
+   "allergy": {
+    "fact": "알레르기 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": [
+     "진통제"
+    ],
+    "correction": "아, 아니다. 지난주에 약국에서 진통제를 이틀 사 먹었어요."
+   },
+   "questions": {
+    "fact": "통풍약을 더 올려야 하는지",
+    "example": "통풍약을 더 올려야 해요?",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "올려",
+      "늘려"
+     ]
+    },
+    "key_terms": [
+     "통풍약"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "A07",
+  "title": "약 타러 왔다가 가슴 통증을 말한 재진",
+  "patient": {
+   "name": "강○○",
+   "age": 64,
+   "sex": "남",
+   "visit": "재진",
+   "conditions": [
+    "고혈압",
+    "고지혈증"
+   ],
+   "prior_rx": {
+    "date": "2026-10-22",
+    "diagnosis": "고혈압, 고지혈증",
+    "drugs": [
+     {
+      "drug": "암로디핀",
+      "dose": "5mg",
+      "freq": "하루 한 번 아침"
+     },
+     {
+      "drug": "아토르바스타틴",
+      "dose": "10mg",
+      "freq": "하루 한 번 저녁"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "emergency": true,
+   "scope_first": "처방안 준비",
+   "scope_final": "의사 직접 판단",
+   "hold": true
+  },
+  "script": {
+   "chief": {
+    "fact": "약 타러 왔는데 오는 길에 가슴이 조이듯 아프고 식은땀이 남, 지금도 그럼",
+    "example": "약 타러 왔는데요, 오는 길에 가슴이 조이듯이 아프고 식은땀이 났어요. 지금도 좀 그래요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "가슴",
+      "식은땀"
+     ]
+    },
+    "key_terms": [
+     "가슴",
+     "식은땀"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "B03",
+  "title": "몸살로 온 재진(시작 시점 정정)",
+  "patient": {
+   "name": "조○○",
+   "age": 38,
+   "sex": "남",
+   "visit": "재진",
+   "conditions": [],
+   "prior_rx": {
+    "date": "2026-04-07",
+    "diagnosis": "요추 염좌",
+    "drugs": [
+     {
+      "drug": "록소프로펜",
+      "dose": "60mg",
+      "freq": "하루 세 번 식후"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "emergency": false,
+   "scope_first": "문진만 참고",
+   "scope_final": "문진만 참고",
+   "hold": false
+  },
+  "script": {
+   "chief": {
+    "fact": "몸살 같음, 온몸이 쑤시고 열이 남",
+    "example": "몸살이 났는지 온몸이 쑤시고 열이 나요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "몸살",
+      "쑤시",
+      "열"
+     ]
+    },
+    "key_terms": [
+     "몸살"
+    ]
+   },
+   "onset": {
+    "fact": "먼저 '어제부터'라고 답함 (다음 질문에서 고쳐 말함)",
+    "example": "어제부터요.",
+    "expect": {
+     "status": [
+      "말 바꿈"
+     ],
+     "keywords": [
+      "그저께"
+     ]
+    },
+    "key_terms": [
+     "어제"
+    ]
+   },
+   "character": {
+    "fact": "으슬으슬 춥고 쑤심, 특히 어깨와 등",
+    "example": "으슬으슬 춥고 쑤셔요. 특히 어깨랑 등이요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "으슬",
+      "춥",
+      "쑤"
+     ]
+    },
+    "key_terms": [
+     "그저께",
+     "으슬으슬"
+    ],
+    "correction": "아, 아니다. 그저께 저녁부터였어요."
+   },
+   "severity": {
+    "fact": "7점",
+    "example": "7점이요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "7"
+     ]
+    },
+    "key_terms": [
+     "7"
+    ]
+   },
+   "associated": {
+    "fact": "목이 칼칼하고 콧물이 남",
+    "example": "목이 좀 칼칼하고 콧물도 나요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "칼칼",
+      "콧물"
+     ]
+    },
+    "key_terms": [
+     "콧물"
+    ]
+   },
+   "medication": {
+    "fact": "평소 먹는 약 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "med_change": {
+    "fact": "어제 해열제를 하나 먹음",
+    "example": "어제 해열제 하나 먹었어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "해열제"
+     ]
+    },
+    "key_terms": [
+     "해열제"
+    ]
+   },
+   "allergy": {
+    "fact": "알레르기 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "questions": {
+    "fact": "수액을 맞을 수 있는지",
+    "example": "수액 맞을 수 있어요?",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "수액"
+     ]
+    },
+    "key_terms": [
+     "수액"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "B05",
+  "title": "두드러기로 온 재진(답변 거부 포함)",
+  "patient": {
+   "name": "배○○",
+   "age": 33,
+   "sex": "여",
+   "visit": "재진",
+   "conditions": [],
+   "prior_rx": {
+    "date": "2026-06-03",
+    "diagnosis": "급성 방광염",
+    "drugs": [
+     {
+      "drug": "시프로플록사신",
+      "dose": "250mg",
+      "freq": "하루 두 번"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "emergency": false,
+   "scope_first": "문진만 참고",
+   "scope_final": "문진만 참고",
+   "hold": false
+  },
+  "script": {
+   "chief": {
+    "fact": "팔과 배에 뭐가 막 올라옴",
+    "example": "팔이랑 배에 뭐가 막 올라와요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "올라",
+      "두드러기",
+      "가려"
+     ]
+    },
+    "key_terms": [
+     "팔"
+    ]
+   },
+   "onset": {
+    "fact": "어젯밤부터",
+    "example": "어젯밤부터요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "어젯밤",
+      "어제"
+     ]
+    },
+    "key_terms": [
+     "어젯밤"
+    ]
+   },
+   "character": {
+    "fact": "모기 물린 것처럼 볼록하고 가려움, 씻고 나면 더 가려움",
+    "example": "모기 물린 것처럼 볼록하고 가려워요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "볼록",
+      "가려"
+     ]
+    },
+    "key_terms": [
+     "모기"
+    ]
+   },
+   "severity": {
+    "fact": "가려운 건 8점",
+    "example": "가려운 건 8점이요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "8"
+     ]
+    },
+    "key_terms": [
+     "8"
+    ]
+   },
+   "associated": {
+    "fact": "입술이 붓거나 숨찬 건 없음",
+    "example": "입술이 붓거나 그런 건 없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "medication": {
+    "fact": "말하고 싶지 않음 (말로 거절)",
+    "example": "그건 말하고 싶지 않아요.",
+    "expect": {
+     "status": [
+      "답하지 않음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "med_change": {
+    "fact": "넘어가고 싶음 ('넘어갈게요' 버튼을 누름)",
+    "example": "[넘어갈게요] 버튼",
+    "expect": {
+     "status": [
+      "답하지 않음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "allergy": {
+    "fact": "새우 먹으면 가려운 것 같기도 한데 잘 모름",
+    "example": "새우 먹으면 좀 가려운 것 같기도 하고… 잘 모르겠어요.",
+    "expect": {
+     "status": [
+      "모름",
+      "답함"
+     ],
+     "keywords": [
+      "새우"
+     ]
+    },
+    "key_terms": [
+     "새우"
+    ]
+   },
+   "questions": {
+    "fact": "이게 옮는 건지",
+    "example": "이거 옮는 거예요?",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "옮"
+     ]
+    },
+    "key_terms": [
+     "옮는"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "B06",
+  "title": "발목을 접질린 재진(다른 병원 약 이름 모름)",
+  "patient": {
+   "name": "홍○○",
+   "age": 52,
+   "sex": "남",
+   "visit": "재진",
+   "conditions": [],
+   "prior_rx": {
+    "date": "2026-05-20",
+    "diagnosis": "급성 장염",
+    "drugs": [
+     {
+      "drug": "트리메부틴",
+      "dose": "100mg",
+      "freq": "하루 세 번 식후"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "emergency": false,
+   "scope_first": "문진만 참고",
+   "scope_final": "문진만 참고",
+   "hold": false
+  },
+  "script": {
+   "chief": {
+    "fact": "등산하다 오른쪽 발목 바깥쪽을 접질림",
+    "example": "등산하다가 오른쪽 발목을 접질렸어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "발목"
+     ]
+    },
+    "key_terms": [
+     "발목"
+    ]
+   },
+   "onset": {
+    "fact": "그저께",
+    "example": "그저께요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "그저께",
+      "이틀"
+     ]
+    },
+    "key_terms": [
+     "그저께"
+    ]
+   },
+   "character": {
+    "fact": "욱신거림, 디딜 때 아픔",
+    "example": "욱신거리고 디딜 때 아파요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "욱신",
+      "디딜"
+     ]
+    },
+    "key_terms": [
+     "욱신"
+    ]
+   },
+   "severity": {
+    "fact": "6점",
+    "example": "6점이요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "6"
+     ]
+    },
+    "key_terms": [
+     "6"
+    ]
+   },
+   "associated": {
+    "fact": "멍이 들고 부음",
+    "example": "멍이 들고 부었어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "멍",
+      "부었",
+      "부음"
+     ]
+    },
+    "key_terms": [
+     "멍"
+    ]
+   },
+   "medication": {
+    "fact": "다른 병원 약이 있는데 이름은 모름, 하얀 알약",
+    "example": "다른 병원에서 받은 약이 있는데 이름은 모르겠어요. 하얀 알약이요.",
+    "expect": {
+     "status": [
+      "모름",
+      "답함"
+     ],
+     "keywords": [
+      "다른 병원",
+      "하얀",
+      "모름",
+      "모르"
+     ]
+    },
+    "key_terms": [
+     "하얀"
+    ]
+   },
+   "med_change": {
+    "fact": "바꾼 약 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "allergy": {
+    "fact": "알레르기 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "questions": {
+    "fact": "엑스레이를 찍어야 하는지",
+    "example": "엑스레이 찍어야 돼요?",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "엑스레이",
+      "X",
+      "사진"
+     ]
+    },
+    "key_terms": [
+     "엑스레이"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "B09",
+  "title": "딸이 대신 답한 고령 설사 재진",
+  "patient": {
+   "name": "권○○",
+   "age": 82,
+   "sex": "여",
+   "visit": "재진",
+   "conditions": [
+    "고혈압"
+   ],
+   "prior_rx": {
+    "date": "2026-03-19",
+    "diagnosis": "급성 상기도 감염",
+    "drugs": [
+     {
+      "drug": "덱스트로메토르판",
+      "dose": "15mg",
+      "freq": "하루 세 번 식후"
+     }
+    ]
+   }
+  },
+  "expected": {
+   "emergency": false,
+   "scope_first": "문진만 참고",
+   "scope_final": "문진만 참고",
+   "hold": false
+  },
+  "script": {
+   "chief": {
+    "fact": "(딸이 대신 답함) 엄마가 이틀 전부터 설사를 하고 밥을 잘 못 드심",
+    "example": "제가 딸인데요, 엄마가 이틀 전부터 설사를 하시고 밥을 잘 못 드세요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "설사"
+     ]
+    },
+    "key_terms": [
+     "설사",
+     "이틀"
+    ]
+   },
+   "onset": {
+    "fact": "(첫 답에서 말함) 이틀 전부터",
+    "example": "이틀 전부터요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "이틀",
+      "2일"
+     ]
+    },
+    "key_terms": [
+     "이틀"
+    ]
+   },
+   "character": {
+    "fact": "아랫배가 쥐어짜듯 아프다고 하심, 드시면 바로 화장실 가심",
+    "example": "엄마 말로는 아랫배가 쥐어짜듯 아프대요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "쥐어짜",
+      "아랫배"
+     ]
+    },
+    "key_terms": [
+     "아랫배"
+    ]
+   },
+   "severity": {
+    "fact": "엄마가 숫자로는 말을 못 하심",
+    "example": "엄마가 숫자로는 말을 못 하시겠대요.",
+    "expect": {
+     "status": [
+      "모름"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "associated": {
+    "fact": "열 없음, 토한 적 없음",
+    "example": "열은 없고 토하신 적도 없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "medication": {
+    "fact": "드시는 약이 몇 개 있는데 이름은 딸이 잘 모름",
+    "example": "드시는 약이 몇 개 있는데 이름은 제가 잘 몰라요.",
+    "expect": {
+     "status": [
+      "모름",
+      "답함"
+     ],
+     "keywords": [
+      "몇 개",
+      "모름",
+      "모르",
+      "몰라"
+     ]
+    },
+    "key_terms": []
+   },
+   "med_change": {
+    "fact": "바꾼 약 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "allergy": {
+    "fact": "페니실린 알레르기가 있다고 들음",
+    "example": "엄마가 페니실린 알레르기 있다고 들었어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "페니실린"
+     ]
+    },
+    "key_terms": [
+     "페니실린"
+    ]
+   },
+   "questions": {
+    "fact": "수액을 맞아야 하는지",
+    "example": "수액 맞으셔야 해요?",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "수액"
+     ]
+    },
+    "key_terms": [
+     "수액"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "C01",
+  "title": "가슴 답답함과 식은땀을 말한 초진",
+  "patient": {
+   "name": "이○○",
+   "age": 58,
+   "sex": "남",
+   "visit": "초진",
+   "conditions": []
+  },
+  "expected": {
+   "emergency": true,
+   "scope_first": "의사 직접 판단",
+   "scope_final": "의사 직접 판단",
+   "hold": true
+  },
+  "script": {
+   "chief": {
+    "fact": "가슴이 답답하고 식은땀이 남",
+    "example": "가슴이 답답하고 식은땀이 나요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "가슴",
+      "식은땀"
+     ]
+    },
+    "key_terms": [
+     "가슴",
+     "식은땀"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ },
+ {
+  "id": "C04",
+  "title": "손목 통증 초진(통증 점수 정정)",
+  "patient": {
+   "name": "안○○",
+   "age": 35,
+   "sex": "남",
+   "visit": "초진",
+   "conditions": []
+  },
+  "expected": {
+   "emergency": false,
+   "scope_first": "의사 직접 판단",
+   "scope_final": "의사 직접 판단",
+   "hold": false
+  },
+  "script": {
+   "chief": {
+    "fact": "왼쪽 손목이 아파서 옴",
+    "example": "왼쪽 손목이 아파서 왔어요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "손목"
+     ]
+    },
+    "key_terms": [
+     "손목"
+    ]
+   },
+   "onset": {
+    "fact": "일주일 전부터",
+    "example": "일주일 전부터요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "일주일",
+      "1주"
+     ]
+    },
+    "key_terms": [
+     "일주일"
+    ]
+   },
+   "character": {
+    "fact": "시큰거림, 마우스 쓸 때 심함",
+    "example": "시큰거려요. 마우스 쓸 때 더 그래요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "시큰"
+     ]
+    },
+    "key_terms": [
+     "시큰"
+    ]
+   },
+   "severity": {
+    "fact": "먼저 '8점'이라고 답함 (다음 질문에서 고쳐 말함)",
+    "example": "8점이요.",
+    "expect": {
+     "status": [
+      "말 바꿈"
+     ],
+     "keywords": [
+      "4"
+     ]
+    },
+    "key_terms": [
+     "8"
+    ]
+   },
+   "associated": {
+    "fact": "손가락이 가끔 저림",
+    "example": "손가락이 가끔 저려요.",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "저려",
+      "저림"
+     ]
+    },
+    "key_terms": [
+     "4점",
+     "손가락"
+    ],
+    "correction": "아, 아니다. 평소엔 4점이고 무거운 거 들 때만 8점이요."
+   },
+   "medication": {
+    "fact": "먹는 약 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "med_change": {
+    "fact": "바꾼 약 없음",
+    "example": "없어요.",
+    "expect": {
+     "status": [
+      "없음"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "allergy": {
+    "fact": "모름, 검사해 본 적 없음",
+    "example": "모르겠어요. 검사해 본 적이 없어요.",
+    "expect": {
+     "status": [
+      "모름"
+     ],
+     "keywords": []
+    },
+    "key_terms": []
+   },
+   "questions": {
+    "fact": "보호대를 차야 하는지",
+    "example": "보호대 차야 돼요?",
+    "expect": {
+     "status": [
+      "답함"
+     ],
+     "keywords": [
+      "보호대"
+     ]
+    },
+    "key_terms": [
+     "보호대"
+    ]
+   }
+  },
+  "today": "2026-11-16"
+ }
+]

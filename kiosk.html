@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreVisit 사전 문진</title>
+<style>
+  :root { --blue:#2563eb; --blue-soft:#eef3fe; --ink:#1f2937; --gray:#6b7280; --line:#e5e7eb; --bg:#f3f4f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { display:flex; gap:24px; padding:24px; align-items:flex-start; flex-wrap:wrap; justify-content:center; }
+  .tablet { width:720px; max-width:100%; min-height:600px; background:#fff; border-radius:24px; border:1px solid var(--line);
+            padding:32px 40px; display:flex; flex-direction:column; }
+  .side { width:360px; max-width:100%; background:#fff; border-radius:16px; border:1px solid var(--line); padding:20px; font-size:14px; }
+  .top { display:flex; justify-content:space-between; color:var(--gray); font-size:15px; margin-bottom:28px; }
+  h1 { font-size:30px; margin:0 0 12px; line-height:1.35; }
+  .sub { color:var(--gray); font-size:18px; line-height:1.5; margin:0 0 8px; }
+  .rx { background:var(--blue-soft); color:var(--blue); border-radius:10px; padding:10px 14px; font-size:16px; margin-top:8px; display:inline-block; }
+  .mic { margin:36px auto 12px; width:112px; height:112px; border-radius:50%; border:none; background:var(--blue); color:#fff;
+         font-size:15px; cursor:pointer; }
+  .mic.on { background:#dc2626; animation:pulse 1.2s infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 14px rgba(220,38,38,.15); } }
+  .status { text-align:center; color:var(--gray); font-size:17px; min-height:26px; }
+  .live { text-align:center; font-size:19px; min-height:28px; margin-top:8px; }
+  .heard { background:var(--blue-soft); border-radius:12px; padding:14px 18px; margin-top:18px; font-size:18px; }
+  .heard b { color:var(--blue); display:block; font-size:14px; margin-bottom:4px; }
+  .typed { display:flex; gap:8px; margin-top:20px; }
+  .typed input { flex:1; font-size:16px; padding:12px; border:1px solid var(--line); border-radius:10px; }
+  .btns { display:flex; gap:10px; margin-top:auto; padding-top:24px; }
+  button.b { flex:1; padding:14px; font-size:16px; border-radius:12px; border:1px solid var(--line); background:#fff; cursor:pointer; color:var(--ink); }
+  button.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+  ol { font-size:18px; line-height:1.8; padding-left:22px; }
+  .sum { width:100%; border-collapse:collapse; font-size:17px; margin-top:8px; }
+  .sum td { border-bottom:1px solid var(--line); padding:10px 4px; vertical-align:top; }
+  .sum td:first-child { color:var(--gray); width:150px; }
+  .side h3 { margin:0 0 8px; font-size:15px; }
+  .side .box { border:1px solid var(--line); border-radius:10px; padding:12px; margin:10px 0; line-height:1.55; }
+  .side .fact { background:#f9fafb; }
+  .side .fix { border-color:var(--blue); background:var(--blue-soft); }
+  .side select { width:100%; font-size:15px; padding:8px; margin:8px 0; }
+  .muted { color:var(--gray); font-size:13px; }
+  .warn { color:#b91c1c; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="tablet" id="tablet"></main>
+  <aside class="side" id="side"></aside>
+</div>
+
+<script>
+const LABEL = {chief:"불편한 점", onset:"시작", character:"양상", severity:"정도", associated:"함께 있는 증상",
+               medication:"복용 약", med_change:"약 변경", allergy:"알레르기", questions:"선생님께 물어볼 것"};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let SC = {}, sc = null, sid = null, q = null, rec = null, listening = false, busy = false, clientMs = [], llmReady = true;
+const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let lastError = "";
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+// ---------------------------------------------------------------- 실험자 패널
+function side(card) {
+  if (!sc) {
+    $("side").innerHTML = `<h3>실험 시나리오 고르기</h3>
+      <select id="pick">${Object.values(SC).map(s => `<option value="${s.id}">${s.id} · ${esc(s.title)}</option>`).join("")}</select>
+      <button class="b primary" style="width:100%" onclick="start()">이 시나리오로 시작</button>
+      ${llmReady ? "" : `<p class="warn">.env 에 API 키와 모델 ID가 없어 LLM을 부를 수 없습니다.</p>`}
+      ${Rec ? "" : `<p class="warn">이 브라우저는 음성 인식을 지원하지 않습니다. Chrome에서 여세요. (글자 입력으로는 진행 가능)</p>`}
+      <p class="muted">화면 오른쪽 카드의 [환자 정보]를 보고, 예시를 읽지 말고 실제 환자처럼 자기 말로 답하세요.
+      사실(날짜·점수·약)은 바꾸지 않습니다.</p>`;
+    return;
+  }
+  const p = sc.patient, rx = p.prior_rx;
+  $("side").innerHTML = `<h3>${sc.id} · ${esc(sc.title)}</h3>
+    <div class="muted">${esc(p.name)} · ${p.age}세 ${p.sex} · ${p.visit}${p.conditions.length ? " · " + esc(p.conditions.join(", ")) : ""}</div>
+    ${rx ? `<div class="muted">지난 처방 ${rx.date} (${esc(rx.diagnosis)}): ${rx.drugs.map(d => esc(d.drug + " " + d.dose)).join(", ")}</div>` : ""}
+    ${card === undefined ? "" : card ? `
+      ${card.correction ? `<div class="box fix"><b>먼저 앞의 답을 고쳐 말하세요</b><br>${esc(card.correction)}<br><span class="muted">고친 뒤 이어서 이 질문에도 답하세요.</span></div>` : ""}
+      <div class="box fact"><b>[환자 정보]</b> ${esc(card.fact)}</div>
+      <div class="box"><span class="muted">예:</span> ${esc(card.example)}</div>` :
+      `<div class="box muted">이 질문은 시나리오에 없는 질문입니다. 환자 정보에 맞게 자연스럽게 답하세요.</div>`}
+    <button class="b" style="width:100%;margin-top:8px" onclick="reset()">처음으로</button>`;
+}
+
+// ---------------------------------------------------------------- 화면
+function intro(s) {
+  $("tablet").innerHTML = `
+    <div class="top"><span>PreVisit 사전 문진</span></div>
+    <h1>안녕하세요, ${esc(s.patient.name)} 님<br>진료 전에 몇 가지 여쭤볼게요. 3~4분이면 끝나요.</h1>
+    <ol>
+      <li>질문을 듣고 나면 바로 말씀하세요. 말이 끝나면 자동으로 넘어가요.</li>
+      <li>"모르겠어요", "넘어갈게요"라고 해도 괜찮아요.</li>
+      <li>정리된 내용은 의사 선생님이 직접 확인한 뒤에만 진료에 쓰여요.</li>
+    </ol>
+    <div class="btns"><button class="b primary" onclick="showQuestion()">시작하기</button></div>`;
+}
+
+function showQuestion(heard) {
+  $("tablet").innerHTML = `
+    <div class="top"><span>PreVisit 사전 문진</span><span>${q.step} / ${q.total}</span></div>
+    <h1>${esc(q.text)}</h1>
+    ${q.slot === "chief" ? `<p class="sub">편하게 말씀해 주세요. 평소처럼 약만 받으러 오셨다면 그렇게 말씀하셔도 돼요.</p>` : ""}
+    ${q.sub ? `<div><span class="rx">${esc(q.sub)}</span></div>` : ""}
+    ${heard ? `<div class="heard"><b>이렇게 들었어요</b>${esc(heard)}</div>` : ""}
+    <button class="mic" id="mic" onclick="toggleMic()">말하기</button>
+    <div class="status" id="status">질문을 읽어 드릴게요…</div>
+    <div class="live" id="live"></div>
+    <div class="typed"><input id="typed" placeholder="말하기 어려우면 여기에 글자로 적어도 돼요"
+        onkeydown="if(event.key==='Enter'&&!event.isComposing)sendTyped()"><button class="b" style="flex:0 0 80px" onclick="sendTyped()">보내기</button></div>
+    <div class="btns">
+      <button class="b" onclick="again()">다시 말하기</button>
+      <button class="b" onclick="send('넘어갈게요', true)">넘어갈게요</button>
+      <button class="b" onclick="callStaff()">직원 부르기</button>
+    </div>`;
+  side(sc.script[q.slot]);
+  speak(q.text + (q.sub ? ". " + q.sub : ""), listen);
+}
+
+function finishScreen(r) {
+  stopRec();
+  const rows = r.summary.map(x => `<tr><td>${LABEL[x.slot]}</td><td>${esc(x.value || x.status)}${x.value && x.status !== "답함" ? ` <span class="muted">(${x.status})</span>` : ""}</td></tr>`).join("");
+  $("tablet").innerHTML = r.emergency ? `
+    <div class="top"><span>PreVisit 사전 문진</span></div>
+    <h1>지금 바로 직원에게 알렸어요.</h1>
+    <p class="sub">문진은 여기서 멈춥니다. 자리에서 잠시만 기다려 주세요. 직원이 바로 올 거예요.</p>` : `
+    <div class="top"><span>PreVisit 사전 문진</span><span>${q ? q.total + " / " + q.total : ""}</span></div>
+    <h1>문진이 끝났어요. 고맙습니다!</h1>
+    <p class="sub">제가 들은 내용</p>
+    <table class="sum">${rows}</table>
+    <p class="muted">잘못 들은 부분은 진료실에서 선생님께 말씀해 주세요.</p>`;
+  speak(r.emergency ? "지금 바로 직원에게 알렸어요. 자리에서 잠시만 기다려 주세요." : "문진이 끝났어요. 고맙습니다.");
+  save(false);
+}
+
+// ---------------------------------------------------------------- 음성
+function speak(text, then) {
+  if (!window.speechSynthesis) return then && then();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ko-KR"; u.rate = 1.0;
+  const v = speechSynthesis.getVoices().find(v => v.lang === "ko-KR");
+  if (v) u.voice = v;
+  let fired = false;
+  const go = () => { if (!fired) { fired = true; then && then(); } };
+  u.onend = go; u.onerror = go;
+  setTimeout(go, 3000 + text.length * 200);  // 읽기가 끝났다는 신호가 안 오는 경우 대비
+  speechSynthesis.speak(u);
+}
+
+function setStatus(t) { const el = $("status"); if (el) el.textContent = t; }
+
+function listen() {
+  if (!Rec) return setStatus("이 브라우저는 음성 인식이 안 돼요. 아래에 글자로 적어 주세요.");
+  stopRec();
+  let finalText = "";
+  rec = new Rec();
+  rec.lang = "ko-KR"; rec.interimResults = true; rec.continuous = false;
+  rec.onresult = (e) => {
+    let interim = "";
+    finalText = "";
+    for (const res of e.results) (res.isFinal ? (finalText += res[0].transcript) : (interim += res[0].transcript));
+    const live = $("live"); if (live) live.textContent = finalText + interim;
+  };
+  rec.onend = () => {
+    listening = false; rec = null;
+    const mic = $("mic"); if (mic) { mic.classList.remove("on"); mic.textContent = "말하기"; }
+    if (busy) return;
+    if (finalText.trim()) send(finalText.trim());
+    else if (!lastError) setStatus("잘 못 들었어요. 마이크를 눌러 다시 말씀해 주세요.");
+  };
+  rec.onerror = (e) => {
+    const why = {
+      "not-allowed": "마이크 권한이 막혀 있어요. 주소창 왼쪽 아이콘에서 마이크를 허용하고, Mac 설정 > 개인정보 보호 > 마이크에서 Chrome을 켜 주세요.",
+      "service-not-allowed": "마이크 권한이 막혀 있어요. 주소창 왼쪽 아이콘에서 마이크를 허용해 주세요.",
+      "audio-capture": "마이크를 찾지 못했어요. 이어폰 마이크 연결이나 Mac 설정 > 사운드 > 입력 장치를 확인해 주세요.",
+      "network": "음성 인식 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.",
+      "no-speech": "소리가 들리지 않았어요. 마이크를 눌러 다시 말씀해 주세요.",
+      "language-not-supported": "한국어 음성 인식을 쓸 수 없어요. Chrome에서 열어 주세요.",
+    }[e.error] || `음성 인식 오류: ${e.error}`;
+    setStatus(why);
+    console.warn("speech error", e.error);
+    lastError = e.error;
+  };
+  lastError = "";
+  try { rec.start(); } catch (err) { setStatus("음성 인식을 시작하지 못했어요: " + err.message); return; }
+  listening = true;
+  const mic = $("mic"); if (mic) { mic.classList.add("on"); mic.textContent = "듣는 중"; }
+  setStatus("듣고 있어요… 다 말씀하시면 잠시 뒤 자동으로 넘어가요");
+}
+
+function stopRec() { if (rec) { const r = rec; rec = null; r.onend = null; r.abort(); } listening = false; }
+function toggleMic() { if (listening && rec) rec.stop(); else { speechSynthesis.cancel(); listen(); } }
+function again() { stopRec(); speechSynthesis.cancel(); const l = $("live"); if (l) l.textContent = ""; listen(); }
+
+// ---------------------------------------------------------------- 서버
+async function send(text, skipped = false) {
+  if (busy || !text) return;
+  busy = true; stopRec(); speechSynthesis.cancel();
+  const t0 = performance.now();
+  setStatus("정리하고 있어요…");
+  try {
+    const r = await api("/api/turn", {sid, text, skipped});
+    clientMs.push({slot: q.slot, ms: Math.round(performance.now() - t0)});
+    busy = false;
+    if (r.done) return finishScreen(r);
+    q = r.question;
+    showQuestion(skipped ? "" : r.heard);
+  } catch (e) {
+    busy = false;
+    setStatus("연결에 문제가 있어요: " + e.message.slice(0, 80));
+  }
+}
+function sendTyped() { const el = $("typed"); if (el && el.value.trim()) send(el.value.trim()); }
+
+async function callStaff() {
+  stopRec(); speechSynthesis.cancel();
+  $("tablet").innerHTML = `<div class="top"><span>PreVisit 사전 문진</span></div>
+    <h1>직원을 불렀어요.</h1><p class="sub">잠시만 기다려 주세요.</p>`;
+  save(true);
+}
+
+async function save(calledStaff) {
+  try {
+    const r = await api("/api/finish", {sid, client_ms: clientMs, called_staff: calledStaff});
+    $("side").insertAdjacentHTML("beforeend", `<p class="muted">기록 저장: results/voice/${esc(r.saved)}</p>`);
+  } catch (e) { $("side").insertAdjacentHTML("beforeend", `<p class="warn">저장 실패: ${esc(e.message)}</p>`); }
+}
+
+async function start() {
+  sc = SC[$("pick").value];
+  const r = await api("/api/start", {scenario: sc.id});
+  sid = r.sid; q = r.question; clientMs = []; busy = false;
+  side(); intro(sc);
+}
+function reset() { stopRec(); speechSynthesis.cancel(); sc = null; sid = null; q = null; side(); home(); }
+function home() {
+  $("tablet").innerHTML = `<div class="top"><span>PreVisit 사전 문진</span></div>
+    <h1>음성 문진 실험</h1><p class="sub">오른쪽에서 시나리오를 고르고 시작하세요. 이어폰을 끼면 질문 소리가 마이크로 다시 들어가지 않아요.</p>`;
+}
+
+(async () => {
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+  for (const s of await api("/api/scenarios")) SC[s.id] = s;
+  llmReady = (await api("/api/status")).llm_ready;
+  side(); home();
+})();
+</script>
+</body>
+</html>
